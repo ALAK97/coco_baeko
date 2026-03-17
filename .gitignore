@@ -1,0 +1,20 @@
+# Dependencies
+frontend/node_modules/
+
+# Build output
+frontend/dist/
+backend/build/
+backend/.gradle/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment (keep .env in repo for dev defaults, but ignore overrides)
+.env.local
+.env.production

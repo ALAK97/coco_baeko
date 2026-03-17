@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gradle --version)"
+    ],
+    "additionalDirectories": [
+      "/Users/lintee/Software/Docker/coco_baeko/.idea"
+    ]
+  }
+}
