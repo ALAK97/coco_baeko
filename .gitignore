@@ -15,6 +15,6 @@ backend/.gradle/
 .DS_Store
 Thumbs.db
 
-# Environment (keep .env in repo for dev defaults, but ignore overrides)
-.env.local
-.env.production
+# Environment
+.env
+!.env.example
