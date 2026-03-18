@@ -6,8 +6,10 @@ frontend/dist/
 backend/build/
 backend/.gradle/
 
+# CodingAgents
+.claude/
+
 # IDE
-.idea/
 .vscode/
 *.iml
 
