@@ -14,24 +14,81 @@ Lorenz | [Github](https://github.com/)
 
 ## Tech Stack
 
-| Layer    | Tech                                            |
-| -------- | ----------------------------------------------- |
+| Layer    | Tech                                                          |
+| -------- | ------------------------------------------------------------- |
 | Frontend | React 19, TypeScript, Vite, Tailwind, Shadcn/ui, React Router |
-| Backend  | Kotlin, Spring Boot 3.4, Gradle                 |
-| Database | PostgreSQL 17                                    |
-| Infra    | Docker Compose (macOS / Linux ARM+x86 / Windows) |
+| Backend  | Kotlin, Spring Boot 3.4, Gradle                               |
+| Database | PostgreSQL 17                                                 |
+| Infra    | Docker Compose (macOS / Linux ARM+x86 / Windows)              |
 
 ## Voraussetzungen
 
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) (macOS / Windows) oder Docker Engine + Compose (Linux)
+- `make` (siehe [Make installieren](#make-installieren))
 
 Das ist alles. Kein Java, kein Node, kein Gradle lokal nötig.
+
+## Make installieren
+
+<details>
+<summary><strong>macOS</strong></summary>
+
+`make` ist in den Xcode Command Line Tools enthalten:
+
+```bash
+xcode-select --install
+```
+
+Alternativ via Homebrew:
+
+```bash
+brew install make
+```
+
+</details>
+
+<details>
+<summary><strong>Windows</strong></summary>
+
+Option 1 — via [Chocolatey](https://chocolatey.org/):
+
+```powershell
+choco install make
+```
+
+Option 2 — via [winget](https://learn.microsoft.com/en-us/windows/package-manager/winget/):
+
+```powershell
+winget install GnuWin32.Make
+```
+
+Danach sicherstellen, dass `make` im PATH liegt (Terminal neu starten).
+
+</details>
+
+<details>
+<summary><strong>Linux (Debian / Ubuntu)</strong></summary>
+
+```bash
+sudo apt update && sudo apt install make
+```
+
+</details>
+
+Überprüfen:
+
+```bash
+make --version
+```
 
 ## Quickstart
 
 ```bash
+# Alle verfügbaren Befehle anzeigen
+make help
+
 # Alles starten (Production-Build)
-docker compose up --build
+make up
 
 # Frontend: http://localhost:3000
 # Backend:  http://localhost:8080/api/health
@@ -42,11 +99,22 @@ docker compose up --build
 
 ```bash
 # Backend + DB + Frontend mit Hot Reload
-docker compose --profile dev up --build
+make dev
 
 # Frontend-Dev: http://localhost:5173  (Vite mit HMR)
 # Backend:      http://localhost:8080/api/health
 ```
+
+## IntelliJ IDEA Setup (Docker-basiert)
+
+> IntelliJ IDEA Ultimate wird benötigt (Docker-Integration ist nicht in der Community Edition enthalten).
+
+1. **Projekt öffnen** — `File → Open` → Projektverzeichnis auswählen.
+2. **Docker-Plugin aktivieren** — `Settings → Plugins → Docker` muss installiert und aktiviert sein.
+3. **Docker-Verbindung konfigurieren** — `Settings → Build, Execution, Deployment → Docker` → `+` klicken → `Docker for macOS` / `Docker for Windows` auswählen → `Apply`.
+4. **Services-Tab öffnen** — `View → Tool Windows → Services` (oder <kbd>⌘ 8</kbd> / <kbd>Alt+8</kbd>).
+5. **Docker Compose starten** — Im Services-Tab Rechtsklick auf `docker-compose.yml` → `Run` (oder mit Profil: Rechtsklick → `Modify Run Configuration` → unter _Command_ `--profile dev` ergänzen).
+6. **Logs & Container** — Im Services-Tab können Logs, Ports und Shell für jeden Container direkt eingesehen werden.
 
 ## Shadcn/ui Komponenten hinzufügen
 
@@ -89,18 +157,18 @@ npx shadcn@latest add input
 ## Nützliche Befehle
 
 ```bash
-# Logs anschauen
-docker compose logs -f backend
-
-# Nur DB + Backend starten
-docker compose up db backend
-
-# Alles stoppen und Volumes löschen (DB-Reset)
-docker compose down -v
-
-# In den Backend-Container springen
-docker compose exec backend sh
-
-# Direkt auf die DB zugreifen
-docker compose exec db psql -U baeko
+make help              # Alle Befehle anzeigen
+make up                # Production-Build starten
+make dev               # Dev-Modus mit Hot Reload
+make down              # Alles stoppen
+make restart           # Neu starten
+make logs              # Alle Logs folgen
+make logs-be           # Nur Backend-Logs
+make logs-fe           # Nur Frontend-Logs
+make build             # Images neu bauen (ohne Cache)
+make clean             # Stoppen + Volumes löschen (DB-Reset!)
+make db-shell          # psql Shell öffnen
+make db-reset          # Datenbank zurücksetzen
+make backend-shell     # Shell im Backend-Container
+make frontend-shell    # Shell im Frontend-Container
 ```
