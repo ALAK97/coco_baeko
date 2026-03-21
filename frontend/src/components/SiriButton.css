@@ -1,0 +1,107 @@
+.siri-button {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 50;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  padding: 0;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Core orb ── */
+.siri-orb {
+  position: absolute;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 35% 35%,
+    #6ee7b7 0%,
+    #10b981 40%,
+    #065f46 100%
+  );
+  box-shadow: 0 0 12px 2px rgba(16, 185, 129, 0.4);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+}
+
+.siri-button:hover .siri-orb {
+  transform: scale(1.06);
+  box-shadow: 0 0 18px 4px rgba(99, 91, 255, 0.55);
+}
+
+/* ── Active orb ── */
+.siri-button--active .siri-orb {
+  background: radial-gradient(
+    circle at 35% 35%,
+    #a78bfa 0%,
+    #6d5cfa 30%,
+    #ec4899 65%,
+    #f97316 100%
+  );
+  box-shadow: 0 0 24px 6px rgba(139, 92, 246, 0.6);
+  animation: siri-pulse 2s ease-in-out infinite;
+}
+
+@keyframes siri-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* ── Glow rings ── */
+.siri-ring {
+  position: absolute;
+  border-radius: 9999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.siri-button--active .siri-ring {
+  opacity: 1;
+}
+
+.siri-ring--1 {
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 2px solid rgba(139, 92, 246, 0.5);
+  animation: siri-ring-expand 2.4s ease-out infinite;
+}
+
+.siri-ring--2 {
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 2px solid rgba(236, 72, 153, 0.4);
+  animation: siri-ring-expand 2.4s ease-out 0.8s infinite;
+}
+
+.siri-ring--3 {
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 2px solid rgba(249, 115, 22, 0.3);
+  animation: siri-ring-expand 2.4s ease-out 1.6s infinite;
+}
+
+@keyframes siri-ring-expand {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
