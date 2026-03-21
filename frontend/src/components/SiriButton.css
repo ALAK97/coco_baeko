@@ -2,7 +2,7 @@
   position: fixed;
   bottom: 2rem;
   right: 2rem;
-  z-index: 50;
+  z-index: 60;
   width: 4rem;
   height: 4rem;
   border-radius: 9999px;
@@ -15,6 +15,83 @@
   padding: 0;
   outline: none;
   -webkit-tap-highlight-color: transparent;
+  transition: bottom 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+              right 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── Active: move to center-bottom area ── */
+.siri-button--active {
+  bottom: calc(50% - 3.5rem);
+  right: calc(50% - 3.5rem);
+}
+
+/* ── Fullscreen overlay backdrop ── */
+.siri-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgba(0, 0, 0, 0);
+  backdrop-filter: blur(0px);
+  pointer-events: none;
+  transition: background 0.5s ease, backdrop-filter 0.5s ease;
+}
+
+.siri-overlay--active {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  pointer-events: auto;
+}
+
+/* ── Key hint badge ── */
+.siri-key-hint {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  z-index: 10;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.35);
+  font-family: ui-monospace, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.siri-button:hover .siri-key-hint {
+  opacity: 1;
+}
+
+/* ── "Listening" label ── */
+.siri-label {
+  position: absolute;
+  bottom: -2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.7);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 10;
+}
+
+.siri-button--active .siri-label {
+  opacity: 1;
+  animation: siri-label-fade 4s ease-in-out forwards;
+}
+
+@keyframes siri-label-fade {
+  0%, 80% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 /* ── Core orb ── */
@@ -30,34 +107,154 @@
     #065f46 100%
   );
   box-shadow: 0 0 12px 2px rgba(16, 185, 129, 0.4);
-  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+  transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+              height 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.4s ease,
+              background 0.4s ease;
+  z-index: 3;
 }
 
 .siri-button:hover .siri-orb {
   transform: scale(1.06);
-  box-shadow: 0 0 18px 4px rgba(99, 91, 255, 0.55);
+  box-shadow: 0 0 18px 4px rgba(16, 185, 129, 0.55);
 }
 
-/* ── Active orb ── */
+/* ── Active orb — large with speech waveform ── */
 .siri-button--active .siri-orb {
+  width: 7rem;
+  height: 7rem;
   background: radial-gradient(
-    circle at 35% 35%,
-    #a78bfa 0%,
-    #6d5cfa 30%,
-    #ec4899 65%,
-    #f97316 100%
+    circle at 40% 40%,
+    #c4b5fd 0%,
+    #8b5cf6 20%,
+    #ec4899 50%,
+    #f97316 80%,
+    #facc15 100%
   );
-  box-shadow: 0 0 24px 6px rgba(139, 92, 246, 0.6);
-  animation: siri-pulse 2s ease-in-out infinite;
+  background-size: 200% 200%;
+  box-shadow:
+    0 0 50px 16px rgba(139, 92, 246, 0.4),
+    0 0 100px 32px rgba(236, 72, 153, 0.15),
+    inset 0 0 30px 6px rgba(255, 255, 255, 0.08);
+  animation:
+    siri-speech 3s ease-in-out infinite,
+    siri-color-shift 3s ease-in-out infinite;
 }
 
-@keyframes siri-pulse {
-  0%,
-  100% {
+/*
+  Speech waveform: smooth, organic rhythm like human talking.
+  Pauses, bursts, soft moments — not mechanical.
+*/
+@keyframes siri-speech {
+  0%   { transform: scale(1); }
+  /* Soft start */
+  5%   { transform: scale(1.04); }
+  8%   { transform: scale(1.01); }
+  /* First word burst */
+  12%  { transform: scale(1.12); }
+  15%  { transform: scale(1.06); }
+  18%  { transform: scale(1.14); }
+  /* Brief pause */
+  22%  { transform: scale(1.02); }
+  25%  { transform: scale(1.01); }
+  /* Longer phrase */
+  30%  { transform: scale(1.10); }
+  33%  { transform: scale(1.05); }
+  36%  { transform: scale(1.16); }
+  39%  { transform: scale(1.08); }
+  42%  { transform: scale(1.13); }
+  /* Pause — like thinking */
+  48%  { transform: scale(1.02); }
+  52%  { transform: scale(1.0); }
+  /* Another burst */
+  56%  { transform: scale(1.09); }
+  59%  { transform: scale(1.04); }
+  62%  { transform: scale(1.15); }
+  65%  { transform: scale(1.07); }
+  68%  { transform: scale(1.11); }
+  /* Trailing off */
+  75%  { transform: scale(1.05); }
+  80%  { transform: scale(1.02); }
+  85%  { transform: scale(1.06); }
+  90%  { transform: scale(1.01); }
+  95%  { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+@keyframes siri-color-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ── Spinning gradient border — grows with orb ── */
+.siri-spin-border {
+  position: absolute;
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 9999px;
+  opacity: 0;
+  z-index: 2;
+  background: conic-gradient(
+    from 0deg,
+    #8b5cf6,
+    #ec4899,
+    #f97316,
+    #facc15,
+    #34d399,
+    #8b5cf6
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  transition: opacity 0.3s ease, width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), height 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.siri-button--active .siri-spin-border {
+  width: 7.75rem;
+  height: 7.75rem;
+  opacity: 1;
+  animation: siri-spin 2s linear infinite;
+}
+
+@keyframes siri-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ── Outer aurora glow ── */
+.siri-aurora {
+  position: absolute;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 9999px;
+  opacity: 0;
+  z-index: 1;
+  background: conic-gradient(
+    from 90deg,
+    rgba(139, 92, 246, 0.25),
+    rgba(236, 72, 153, 0.2),
+    rgba(249, 115, 22, 0.15),
+    rgba(52, 211, 153, 0.2),
+    rgba(139, 92, 246, 0.25)
+  );
+  filter: blur(16px);
+  transition: opacity 0.5s ease, width 0.6s ease, height 0.6s ease;
+}
+
+.siri-button--active .siri-aurora {
+  width: 12rem;
+  height: 12rem;
+  opacity: 1;
+  animation: siri-aurora-breathe 3s ease-in-out infinite, siri-spin 4s linear infinite;
+}
+
+@keyframes siri-aurora-breathe {
+  0%, 100% {
     transform: scale(1);
+    filter: blur(16px);
   }
   50% {
-    transform: scale(1.1);
+    transform: scale(1.15);
+    filter: blur(22px);
   }
 }
 
@@ -75,33 +272,40 @@
 }
 
 .siri-ring--1 {
-  width: 4.5rem;
-  height: 4.5rem;
+  width: 7rem;
+  height: 7rem;
   border: 2px solid rgba(139, 92, 246, 0.5);
   animation: siri-ring-expand 2.4s ease-out infinite;
 }
 
 .siri-ring--2 {
-  width: 4.5rem;
-  height: 4.5rem;
+  width: 7rem;
+  height: 7rem;
   border: 2px solid rgba(236, 72, 153, 0.4);
-  animation: siri-ring-expand 2.4s ease-out 0.8s infinite;
+  animation: siri-ring-expand 2.4s ease-out 0.6s infinite;
 }
 
 .siri-ring--3 {
-  width: 4.5rem;
-  height: 4.5rem;
+  width: 7rem;
+  height: 7rem;
   border: 2px solid rgba(249, 115, 22, 0.3);
-  animation: siri-ring-expand 2.4s ease-out 1.6s infinite;
+  animation: siri-ring-expand 2.4s ease-out 1.2s infinite;
+}
+
+.siri-ring--4 {
+  width: 7rem;
+  height: 7rem;
+  border: 2px solid rgba(52, 211, 153, 0.25);
+  animation: siri-ring-expand 2.4s ease-out 1.8s infinite;
 }
 
 @keyframes siri-ring-expand {
   0% {
     transform: scale(1);
-    opacity: 0.7;
+    opacity: 0.6;
   }
   100% {
-    transform: scale(2.2);
+    transform: scale(2.5);
     opacity: 0;
   }
 }

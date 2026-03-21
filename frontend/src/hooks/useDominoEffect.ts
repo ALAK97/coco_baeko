@@ -2,7 +2,13 @@ import { useCallback, useEffect, useState } from "react"
 
 export type Phase = "idle" | "processing" | "triggered"
 
-export function useDominoEffect() {
+interface Options {
+  triggerKey?: string
+  delay?: number // processing duration in ms (default 1500)
+}
+
+export function useDominoEffect(opts: Options = {}) {
+  const { triggerKey, delay = 1500 } = opts
   const [phase, setPhase] = useState<Phase>("idle")
   const [syncCount, setSyncCount] = useState(0)
 
@@ -12,25 +18,27 @@ export function useDominoEffect() {
     setTimeout(() => {
       setPhase("triggered")
       setSyncCount(0)
-    }, 1500)
-  }, [phase])
+    }, delay)
+  }, [phase, delay])
 
   const resetDemo = useCallback(() => {
     setPhase("idle")
     setSyncCount(0)
   }, [])
 
-  // Spacebar trigger
+  // Keyboard trigger
   useEffect(() => {
+    if (!triggerKey) return
     const handler = (e: KeyboardEvent) => {
-      if (e.code === "Space" && e.target === document.body) {
+      if (e.target !== document.body) return
+      if (e.key === triggerKey) {
         e.preventDefault()
         triggerDominoEffect()
       }
     }
     window.addEventListener("keydown", handler)
     return () => window.removeEventListener("keydown", handler)
-  }, [triggerDominoEffect])
+  }, [triggerDominoEffect, triggerKey])
 
   // Sync counter animation
   useEffect(() => {
