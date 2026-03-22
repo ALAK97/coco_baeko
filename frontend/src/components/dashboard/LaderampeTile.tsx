@@ -102,7 +102,7 @@ export function LaderampeTile({
           className={`flex w-2/5 flex-col items-center justify-center border-r border-white/10 ${fullscreen ? "gap-6 p-8" : "gap-2 p-3"}`}
         >
           {/* Mic button */}
-          <button
+          {/* <button
             onClick={triggerDominoEffect}
             disabled={phase !== "idle"}
             className={`group relative flex shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
@@ -112,14 +112,12 @@ export function LaderampeTile({
                 ? "bg-amber-500/10 ring-2 ring-amber-500/20 hover:bg-amber-500/20 hover:shadow-[0_0_40px_rgba(245,158,11,0.15)]"
                 : "bg-white/5 opacity-50"
             }`}
-          >
+          > */}
             {/* <span
               className={`transition-transform duration-200 group-hover:scale-110 ${fullscreen ? "text-5xl" : "text-xl"}`}
             >
               🎙️
             </span> */}
-          </button>
-
           {/* Quick actions */}
           {/* <div className={`flex w-full flex-col ${fullscreen ? "gap-2 px-4" : "gap-1"}`}>
             {[

@@ -60,21 +60,17 @@ export function DashboardPage() {
 
       {/* 2x2 Grid */}
       <div className="grid min-h-0 flex-1 grid-cols-2 grid-rows-[1fr_1fr] gap-3 p-3">
-        <Link to="/dashboard/laderampe" className="group relative min-h-0 [&>div]:h-full">
+        <Link to="/dashboard/laderampe" className="min-h-0 [&>div]:h-full">
           <LaderampeTile phase={t1.phase} triggerDominoEffect={t1.triggerDominoEffect} />
-          <div className="absolute left-2 top-2 z-10 flex h-5 w-5 items-center justify-center rounded bg-white/5 font-mono text-[9px] font-bold text-white/20 opacity-0 backdrop-blur transition group-hover:opacity-100">1</div>
         </Link>
-        <Link to="/dashboard/backstube" className="group relative min-h-0 [&>div]:h-full">
+        <Link to="/dashboard/backstube" className="min-h-0 [&>div]:h-full">
           <BackstubeTile phase={t2.phase} />
-          <div className="absolute left-2 top-2 z-10 flex h-5 w-5 items-center justify-center rounded bg-white/5 font-mono text-[9px] font-bold text-white/20 opacity-0 backdrop-blur transition group-hover:opacity-100">2</div>
         </Link>
-        <Link to="/dashboard/logistik" className="group relative min-h-0 [&>div]:h-full">
+        <Link to="/dashboard/logistik" className="min-h-0 [&>div]:h-full">
           <LogistikTile phase={t3.phase} syncCount={t3.syncCount} />
-          <div className="absolute left-2 top-2 z-10 flex h-5 w-5 items-center justify-center rounded bg-white/5 font-mono text-[9px] font-bold text-white/20 opacity-0 backdrop-blur transition group-hover:opacity-100">3</div>
         </Link>
-        <Link to="/dashboard/filiale" className="group relative min-h-0 [&>div]:h-full">
+        <Link to="/dashboard/filiale" className="min-h-0 [&>div]:h-full">
           <FilialeTile phase={t4.phase} />
-          <div className="absolute left-2 top-2 z-10 flex h-5 w-5 items-center justify-center rounded bg-white/5 font-mono text-[9px] font-bold text-white/20 opacity-0 backdrop-blur transition group-hover:opacity-100">4</div>
         </Link>
       </div>
     </div>
